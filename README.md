@@ -5,7 +5,7 @@ This prototype for our HSLU group project builds the core of the VINTrust story 
 > Marco sells his used EV. The ad says **61,000 km and 92 % battery**. Milo, the buyer, enters the VIN
 > and VINTrust shows that a verified garage recorded **81,000 km and 84 %** in 2023.
 
-**New to the code? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first.** It explains the architecture and every part of the code step by step.
+A detailed explanation of the architecture and the code is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 The prototype covers the three required building blocks:
 
@@ -222,19 +222,24 @@ Also press `Ctrl+C` in the window where the web page server (`python -m http.ser
   You should see `hardhat-node`, `credential-issuer`, `credential-verifier`, `did-registry` and `ipfs_node`.
 * **The web page shows "Error: … could not detect network".** The Hardhat node is not running on port 8545.
 
-## Files for the canvas (P6)
+## Gas costs
 
-* **6.1 Smart contracts:** `VehiclePassport` (above). Escrow, deposit and membership token are described as future work.
-* **6.2 Gas:** these values were measured on the local Hardhat node (`receipt.gasUsed`, solc 0.8.20, optimizer off).
-  Multiply them by your gas price assumption to get CHF.
+These values were measured on the local Hardhat node (`receipt.gasUsed`, solc 0.8.20, optimizer off).
+Multiply them by a gas price assumption to get CHF.
 
-  | Action | Gas |
-  |---|---|
-  | Deploy `VehiclePassport` (once) | 2,951,184 |
-  | `mintPassport` (once per car) | 104,320 |
-  | `setGarageApproval` (once per garage) | 48,375 |
-  | `addRecord`, first record | 234,404 |
-  | `addRecord`, later records | 219,935 |
-  | `transferFrom` (sale) | 55,616 |
-  | `getRecords` (read) | 0 (free, no transaction) |
-* **6.3 Detailed explanation:** walk through `VehiclePassport.sol`. Each part of the contract is commented.
+| Action | Gas |
+|---|---|
+| Deploy `VehiclePassport` (once) | 2,951,184 |
+| `mintPassport` (once per car) | 104,320 |
+| `setGarageApproval` (once per garage) | 48,375 |
+| `addRecord`, first record | 234,404 |
+| `addRecord`, later records | 219,935 |
+| `transferFrom` (sale) | 55,616 |
+| `getRecords` (read) | 0 (free, no transaction) |
+
+## Use of AI tools
+
+Parts of this prototype (code, tests and documentation) were developed with the help of AI coding
+assistants. We used them as a support tool, for example to draft code, write tests and improve explanations.
+The project idea, the design decisions and the canvas are our own work, and we reviewed, tested and
+adjusted the generated code ourselves.

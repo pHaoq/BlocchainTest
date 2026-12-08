@@ -1,7 +1,7 @@
 # VINTrust Prototype: Architecture and Code Explained
 
-This document explains how the prototype works, so that every group member can explain it in the presentation.
-It assumes you know the class examples (Counter, MyToken, MyNFT, SSI, IPFS), but nothing more.
+This document explains the architecture of the prototype and walks through the code step by step.
+It assumes familiarity with the class examples (Counter, MyToken, MyNFT, SSI, IPFS), but nothing more.
 
 How to *run* it is described in the [README](../README.md). This document explains *what* runs and *why*.
 
@@ -19,8 +19,7 @@ How to *run* it is described in the [README](../README.md). This document explai
 10. [Code walkthrough: tests, deployment, buyer page](#10-code-walkthrough-tests-deployment-buyer-page)
 11. [Design decisions and simplifications](#11-design-decisions-and-simplifications)
 12. [Prototype vs canvas: what is built, what is design only](#12-prototype-vs-canvas-what-is-built-what-is-design-only)
-13. [Questions you should be able to answer](#13-questions-you-should-be-able-to-answer)
-14. [Glossary](#14-glossary)
+13. [Glossary](#13-glossary)
 
 ---
 
@@ -383,7 +382,7 @@ await passport.connect(association).setGarageApproval(garage.address, true);
 So the rule is **"no valid credential → no permission to write on-chain"**. The check happens off-chain
 (it involves RSA keys and an HTTP service). The *result* is written on-chain.
 
-> **Known limitation of the class SSI (good to mention honestly):** the verifier only checks that the signature
+> **Known limitation of the class SSI:** the verifier only checks that the signature
 > matches the public key in the DID document. It does not check *which* issuer is trusted, and there is no
 > revocation list. In a real VINTrust, the verifier would also check "was this issued by the association?" and "is it
 > revoked?" (canvas sections 2.2 and 5).
@@ -547,23 +546,7 @@ This is a read-only dApp:
 
 ---
 
-## 13. Questions you should be able to answer
-
-* **Why is the passport an NFT and not a row in a database?** It's unique, the operator can't edit or duplicate it, it's
-  transferable between people, and it stays readable even if VINTrust disappears (canvas 3.1).
-* **What stops a seller from writing a fake record?** `addRecord` requires `approvedGarages[msg.sender]`, and Marco is not approved.
-* **What stops a garage from rolling back the odometer?** `require(mileage >= last mileage)`, and records can't be edited.
-* **How does the buyer know the PDF/JSON wasn't changed?** The CID on-chain is the hash of the content. A changed file has a different CID.
-* **Where is SSI used?** The garage proves with a signed credential that it is authorized. The verifier checks the signature
-  using the public key from the DID document in the `DIDRegistry` contract. Only then does the association approve it on-chain.
-* **What is on-chain and what is off-chain?** See section 3.
-* **What does it cost?** See the gas table in the README. Reading is free.
-* **What happens if the association's key is stolen?** It could approve fake garages. In the real design, the association
-  is governed by a multi-sig of five stakeholder groups (canvas 2.2), which the prototype simplifies to one owner.
-
----
-
-## 14. Glossary
+## 13. Glossary
 
 | Term | Meaning |
 |---|---|
